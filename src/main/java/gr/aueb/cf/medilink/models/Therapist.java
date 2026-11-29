@@ -55,7 +55,5 @@ public class Therapist extends AbstractEntity {
     @Column(name = "average_rating", nullable = false)
     private Double averageRating = 0.0;
 
-    // private Message message;
-
     // private Review review;
 }
