@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
@@ -52,8 +53,9 @@ public class Therapist extends AbstractEntity {
     @Column(name = "profile_image_filename")
     private String profileImageFilename;
 
+    @OneToMany(mappedBy = "therapist")
+    private Set<Review> reviews = new HashSet<>();
+
     @Column(name = "average_rating", nullable = false)
     private Double averageRating = 0.0;
-
-    // private Review review;
 }

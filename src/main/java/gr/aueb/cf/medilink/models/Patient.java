@@ -49,5 +49,6 @@ public class Patient extends AbstractEntity {
     @OneToMany(mappedBy = "patient")
     private Set<Document> documents = new HashSet<>();
 
-    // private Review review;
+    @OneToMany(mappedBy = "patient")
+    private Set<Review> reviews = new HashSet<>();
 }
