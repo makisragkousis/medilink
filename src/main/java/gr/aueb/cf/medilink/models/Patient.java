@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -34,7 +35,8 @@ public class Patient extends AbstractEntity {
     @JoinColumn(name = "user_id", unique = true, nullable = false)
     private User user;
 
-    // private Appointment appointment;
+    @OneToMany(mappedBy = "patient")
+    private Set<Appointment> appointments;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "city_id", nullable = false)
