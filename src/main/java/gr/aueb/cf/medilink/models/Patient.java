@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
@@ -44,6 +45,9 @@ public class Patient extends AbstractEntity {
 
     @Embedded
     private Address address;
+
+    @OneToMany(mappedBy = "patient")
+    private Set<Document> documents = new HashSet<>();
 
     // private Message message;
 
