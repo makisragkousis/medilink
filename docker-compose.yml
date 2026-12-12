@@ -1,17 +1,16 @@
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: medilink_mysql
+  postgres:
+    image: postgres:16
+    container_name: medilink_postgres
     restart: always
     ports:
-      - "${DB_PORT}:3306"
+      - "${DB_PORT}:5432"
     environment:
-      MYSQL_DATABASE: ${DB_NAME}
-      MYSQL_USER: ${DB_USER}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - mysql_data:/var/lib/mysql
+      - postgres_data:/var/lib/postgresql/data
 
   keycloak:
     image: quay.io/keycloak/keycloak:24.0.2
@@ -57,7 +56,7 @@ services:
       - rabbitmq_data:/var/lib/rabbitmq
 
 volumes:
-  mysql_data:
+  postgres_data:
   keycloak_data:
   floci_data:
   rabbitmq_data:
