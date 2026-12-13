@@ -3,7 +3,7 @@ package gr.aueb.cf.medilink.core.exceptions;
 import lombok.Getter;
 
 @Getter
-public class AppGenericException extends Exception {
+public class AppGenericException extends RuntimeException {
     private final String code;
 
     public AppGenericException(String code, String message) {
