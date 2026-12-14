@@ -4,13 +4,13 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
 public record AddressDTO(
-        @NotBlank(message = "Street is required.")
+        @NotBlank
         String street,
 
-        @NotBlank(message = "Street number is required.")
+        @NotBlank
         String streetNumber,
 
-        @NotBlank(message = "Zip code is required.")
+        @NotBlank
         @Pattern(regexp = "^\\d{5}$")
         String zipCode
 ) {}
