@@ -6,6 +6,8 @@ import java.util.UUID;
 
 public record UserReadOnlyDTO(
         UUID uuid,
+
         String email,
+
         Role role
 ) {}
