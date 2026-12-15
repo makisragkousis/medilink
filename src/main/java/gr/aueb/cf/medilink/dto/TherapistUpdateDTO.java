@@ -15,6 +15,10 @@ public record TherapistUpdateDTO(
         @Size(min = 3, max = 20)
         String lastname,
 
+        @NotBlank
+        @Pattern(regexp = "^\\d{9}$")
+        String vat,
+
         @NotNull
         Long specialtyId,
 
