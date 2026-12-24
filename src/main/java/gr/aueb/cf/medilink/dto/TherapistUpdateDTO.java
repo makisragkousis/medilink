@@ -8,11 +8,11 @@ import jakarta.validation.constraints.Size;
 
 public record TherapistUpdateDTO(
         @NotBlank
-        @Size(min = 3, max = 20)
+        @Size(min = 2, max = 20)
         String firstname,
 
         @NotBlank
-        @Size(min = 3, max = 20)
+        @Size(min = 2, max = 20)
         String lastname,
 
         @NotBlank
