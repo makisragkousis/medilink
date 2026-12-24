@@ -8,25 +8,16 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record TherapistInsertDTO(
-        @NotBlank
-        @Email
-        @Pattern(regexp = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
-        String email,
-
-        @NotBlank
-        @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&+=]).{8,}$")
-        String password,
-
-        @NotBlank
+         @NotBlank
         @Pattern(regexp = "^\\d{9}$")
         String vat,
 
         @NotBlank
-        @Size(min = 3, max = 20)
+        @Size(min = 2, max = 20)
         String firstname,
 
         @NotBlank
-        @Size(min = 3, max = 20)
+        @Size(min = 2, max = 20)
         String lastname,
 
         @NotNull
