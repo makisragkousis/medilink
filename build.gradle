@@ -42,7 +42,6 @@ dependencies {
 // --- Security, File Validation & Storage (Floci / S3) ---
     implementation 'org.apache.tika:tika-core:2.9.2'
     implementation 'io.awspring.cloud:spring-cloud-aws-starter-s3:3.1.1'
-    implementation 'org.keycloak:keycloak-admin-client:26.0.4'
 
 // --- Utilities ---
     compileOnly 'org.projectlombok:lombok'
