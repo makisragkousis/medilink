@@ -53,10 +53,3 @@ cloud:
       secret-key: test
     region:
       static: us-east-1
-
-keycloak:
-  server-url: http://${KC_HOST:localhost}:${KC_PORT:9090}
-  realm: medilink
-  admin:
-    client-id: medilink-admin-client
-    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
