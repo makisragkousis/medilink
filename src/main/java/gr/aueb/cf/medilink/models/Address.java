@@ -22,8 +22,4 @@ public class Address {
 
     @Column(name = "zip_code", nullable = false)
     private String zipCode;
-
-    private Double latitude;
-
-    private Double longitude;
 }
