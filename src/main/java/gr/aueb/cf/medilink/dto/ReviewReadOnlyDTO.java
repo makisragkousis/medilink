@@ -11,5 +11,5 @@ public record ReviewReadOnlyDTO(
 
         UUID therapistUuid,
 
-        PatientReadOnlyDTO patient
+        PatientSummaryDTO patient
 ) {}
