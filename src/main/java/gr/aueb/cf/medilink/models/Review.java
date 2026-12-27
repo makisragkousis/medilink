@@ -10,15 +10,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 @Entity
-@Table(
-        name = "reviews",
-        uniqueConstraints = {
-                @UniqueConstraint(
-                        name = "uk_review_therapist_patient_deleted",
-                        columnNames = {"therapist_id", "patient_id", "is_deleted"}
-                )
-        }
-)
+@Table(name = "reviews")
 @Getter
 @Setter
 @NoArgsConstructor
