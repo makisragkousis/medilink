@@ -114,6 +114,7 @@ public class Mapper {
                         ? therapist.getMobile()
                         : null,
                 therapist.getAverageRating(),
+                therapist.getReviewCount(),
                 mapToUserReadOnlyDTO(therapist.getUser())
         );
     }
