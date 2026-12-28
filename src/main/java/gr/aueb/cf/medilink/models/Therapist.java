@@ -80,6 +80,9 @@ public class Therapist extends AbstractEntity {
         return Set.copyOf(reviews);
     }
 
+    @Column(name = "review_count", nullable = false)
+    private Integer reviewCount = 0;
+
     @Setter(AccessLevel.NONE)
     @Column(name = "average_rating", nullable = false)
     private Double averageRating = 0.0;
