@@ -57,7 +57,6 @@ public class Therapist extends AbstractEntity {
     @Embedded
     private Address address;
 
-    @Setter(AccessLevel.NONE)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "specialty_id", nullable = false)
     private Specialty specialty;
@@ -80,6 +79,7 @@ public class Therapist extends AbstractEntity {
         return Set.copyOf(reviews);
     }
 
+    @Setter(AccessLevel.NONE)
     @Column(name = "review_count", nullable = false)
     private Integer reviewCount = 0;
 
@@ -87,8 +87,9 @@ public class Therapist extends AbstractEntity {
     @Column(name = "average_rating", nullable = false)
     private Double averageRating = 0.0;
 
-    public void updateAverageRating(Double averageRating) {
-        this.averageRating = (averageRating != null) ? averageRating : 0.0;
+    public void updateRatingStats(Double averageRating, Integer reviewCount) {
+        this.averageRating = (averageRating != null && averageRating >= 0.0) ? averageRating : 0.0;
+        this.reviewCount = (reviewCount != null && reviewCount >= 0) ? reviewCount : 0;
     }
 
     public void addUser(User user) {
@@ -119,14 +120,6 @@ public class Therapist extends AbstractEntity {
         }
     }
 
-    public void addSpecialty(Specialty specialty) {
-        this.specialty = specialty;
-    }
-
-    public void removeSpecialty(Specialty specialty) {
-        this.specialty = null;
-    }
-
     public void addReview(Review review) {
         if (review != null) {
             this.reviews.add(review);
@@ -143,13 +136,12 @@ public class Therapist extends AbstractEntity {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
         if (!(o instanceof Therapist therapist)) return false;
-        return Objects.equals(getVat(), therapist.getVat());
+        return Objects.equals(getUuid(), therapist.getUuid());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(getVat());
+        return Objects.hashCode(getUuid());
     }
 }
