@@ -52,13 +52,12 @@ public class User extends AbstractEntity {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
         if (!(o instanceof User user)) return false;
-        return Objects.equals(getEmail(), user.getEmail());
+        return Objects.equals(getUuid(), user.getUuid());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(getEmail());
+        return Objects.hashCode(getUuid());
     }
 }

@@ -133,13 +133,12 @@ public class Patient extends AbstractEntity {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
         if (!(o instanceof Patient patient)) return false;
-        return Objects.equals(getAmka(), patient.getAmka());
+        return Objects.equals(getUuid(), patient.getUuid());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(getAmka());
+        return Objects.hashCode(getUuid());
     }
 }
