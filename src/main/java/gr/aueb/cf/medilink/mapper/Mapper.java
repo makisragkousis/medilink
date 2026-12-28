@@ -102,6 +102,26 @@ public class Mapper {
 
         return new TherapistReadOnlyDTO(
                 therapist.getUuid(),
+                therapist.getFirstname(),
+                therapist.getLastname(),
+                mapToSpecialtyReadOnlyDTO(therapist.getSpecialty()),
+                mapToCityReadOnlyDTO(therapist.getCity()),
+                mapToAddressDTO(therapist.getAddress()),
+                therapist.getProfileImageFilename(),
+                therapist.getLandline(),
+                therapist.getMobile() != null && !therapist.getMobile().isBlank()
+                        ? therapist.getMobile()
+                        : null,
+                therapist.getAverageRating(),
+                therapist.getReviewCount()
+        );
+    }
+
+    public TherapistAdminReadOnlyDTO mapToTherapistAdminReadOnlyDTO(Therapist therapist) {
+        if (therapist == null) return null;
+
+        return new TherapistAdminReadOnlyDTO(
+                therapist.getUuid(),
                 therapist.getVat(),
                 therapist.getFirstname(),
                 therapist.getLastname(),
@@ -115,7 +135,11 @@ public class Mapper {
                         : null,
                 therapist.getAverageRating(),
                 therapist.getReviewCount(),
-                mapToUserReadOnlyDTO(therapist.getUser())
+                mapToUserReadOnlyDTO(therapist.getUser()),
+                therapist.isDeleted(),
+                therapist.getCreatedAt(),
+                therapist.getUpdatedAt(),
+                therapist.getDeletedAt()
         );
     }
 
