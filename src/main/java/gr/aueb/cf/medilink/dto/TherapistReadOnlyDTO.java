@@ -5,8 +5,6 @@ import java.util.UUID;
 public record TherapistReadOnlyDTO(
         UUID uuid,
 
-        String vat,
-
         String firstname,
 
         String lastname,
@@ -25,7 +23,5 @@ public record TherapistReadOnlyDTO(
 
         Double averageRating,
 
-        Integer reviewCount,
-
-        UserReadOnlyDTO user
+        Integer reviewCount
 ) {}
