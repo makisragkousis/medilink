@@ -13,7 +13,7 @@ public class TherapistSpecification {
             hasLastname(filters.getLastname()),
             hasCityId(filters.getCityId()),
             hasSpecialtyId(filters.getSpecialtyId()),
-            isDeleted(filters.isDeleted()),
+            isDeleted(filters.getDeleted()),
             hasMinRating(filters.getMinRating()),
             hasMinReviews(filters.getMinReviews())
         );
@@ -40,7 +40,7 @@ public class TherapistSpecification {
                 : criteriaBuilder.equal(root.get("specialty").get("id"), specialtyId));
     }
 
-    public static Specification<Therapist> isDeleted(boolean deleted) {
+    public static Specification<Therapist> isDeleted(Boolean deleted) {
         return ((root, query, criteriaBuilder)
                 -> criteriaBuilder.equal(root.get("isDeleted"), deleted));
     }

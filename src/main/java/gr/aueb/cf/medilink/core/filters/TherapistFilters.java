@@ -17,5 +17,5 @@ public class TherapistFilters {
     private Long specialtyId;
     private Double minRating;
     private Integer minReviews;
-    private boolean deleted;
+    private Boolean deleted;
 }
