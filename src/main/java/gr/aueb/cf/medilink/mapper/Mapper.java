@@ -187,6 +187,24 @@ public class Mapper {
         );
     }
 
+    public PatientAdminReadOnlyDTO mapToPatientAdminReadOnlyDTO(Patient patient) {
+        if (patient == null) return null;
+
+        return new PatientAdminReadOnlyDTO(
+                patient.getUuid(),
+                patient.getAmka(),
+                patient.getFirstname(),
+                patient.getLastname(),
+                mapToCityReadOnlyDTO(patient.getCity()),
+                mapToAddressDTO(patient.getAddress()),
+                mapToUserReadOnlyDTO(patient.getUser()),
+                patient.isDeleted(),
+                patient.getCreatedAt(),
+                patient.getUpdatedAt(),
+                patient.getDeletedAt()
+        );
+    }
+
     public void updatePatientEntity(PatientUpdateDTO dto, Patient patient) {
         if (dto == null || patient == null) return;
 
@@ -219,6 +237,24 @@ public class Mapper {
                 appointment.getStatus(),
                 mapToTherapistReadOnlyDTO(appointment.getTherapist()),
                 mapToPatientReadOnlyDTO(appointment.getPatient())
+        );
+    }
+
+    public AppointmentAdminReadOnlyDTO mapToAppointmentAdminReadOnlyDTO(Appointment appointment) {
+        if (appointment == null) return null;
+
+        return new AppointmentAdminReadOnlyDTO(
+                appointment.getUuid(),
+                appointment.getAppointmentDate(),
+                appointment.getStartTime(),
+                appointment.getEndTime(),
+                appointment.getStatus(),
+                mapToTherapistReadOnlyDTO(appointment.getTherapist()),
+                mapToPatientReadOnlyDTO(appointment.getPatient()),
+                appointment.isDeleted(),
+                appointment.getCreatedAt(),
+                appointment.getUpdatedAt(),
+                appointment.getDeletedAt()
         );
     }
 
