@@ -25,5 +25,7 @@ public record TherapistReadOnlyDTO(
 
         Double averageRating,
 
+        Integer reviewCount,
+
         UserReadOnlyDTO user
 ) {}
