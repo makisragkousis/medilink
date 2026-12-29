@@ -31,10 +31,10 @@ public abstract class AbstractEntity {
     private Instant deletedAt;
 
     @Column(name = "is_deleted", nullable = false)
-    private boolean isDeleted;
+    private boolean deleted;
 
     public void softDelete() {
-        this.isDeleted = true;
+        this.deleted = true;
         this.deletedAt = Instant.now();
     }
 }
