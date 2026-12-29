@@ -20,10 +20,7 @@ public class PatientSpecification {
         return (root, query, criteriaBuilder) ->
                 lastname == null || lastname.isBlank()
                         ? criteriaBuilder.conjunction()
-                        : criteriaBuilder.like(
-                        criteriaBuilder.lower(root.get("lastname")),
-                        "%" + lastname.trim().toLowerCase() + "%"
-                );
+                        : criteriaBuilder.like(criteriaBuilder.lower(root.get("lastname")), "%" + lastname.trim().toLowerCase() + "%");
     }
 
     public static Specification<Patient> hasAmka(String amka) {
