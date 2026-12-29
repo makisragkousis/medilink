@@ -41,8 +41,10 @@ public class TherapistSpecification {
     }
 
     public static Specification<Therapist> isDeleted(Boolean deleted) {
-        return ((root, query, criteriaBuilder)
-                -> criteriaBuilder.equal(root.get("isDeleted"), deleted));
+        return (root, query, criteriaBuilder) ->
+                deleted == null
+                ? criteriaBuilder.conjunction()
+                : criteriaBuilder.equal(root.get("isDeleted"), deleted);
     }
 
     public static Specification<Therapist> hasMinRating(Double minRating) {
