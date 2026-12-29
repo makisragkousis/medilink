@@ -19,21 +19,21 @@ public class PatientSpecification {
     public static Specification<Patient> hasLastname(String lastname) {
         return (root, query, criteriaBuilder) ->
                 lastname == null || lastname.isBlank()
-                        ? criteriaBuilder.conjunction()
-                        : criteriaBuilder.like(criteriaBuilder.lower(root.get("lastname")), "%" + lastname.trim().toLowerCase() + "%");
+                ? criteriaBuilder.conjunction()
+                : criteriaBuilder.like(criteriaBuilder.lower(root.get("lastname")), "%" + lastname.trim().toLowerCase() + "%");
     }
 
     public static Specification<Patient> hasAmka(String amka) {
         return (root, query, criteriaBuilder) ->
                 amka == null || amka.isBlank()
-                        ? criteriaBuilder.conjunction()
-                        : criteriaBuilder.equal(root.get("amka"), amka.trim());
+                ? criteriaBuilder.conjunction()
+                : criteriaBuilder.equal(root.get("amka"), amka.trim());
     }
 
     public static Specification<Patient> isDeleted(Boolean deleted) {
         return (root, query, criteriaBuilder) ->
                 deleted == null
-                        ? criteriaBuilder.conjunction()
-                        : criteriaBuilder.equal(root.get("isDeleted"), deleted);
+                ? criteriaBuilder.conjunction()
+                : criteriaBuilder.equal(root.get("isDeleted"), deleted);
     }
 }
