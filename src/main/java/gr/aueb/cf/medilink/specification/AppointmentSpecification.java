@@ -62,6 +62,6 @@ public class AppointmentSpecification {
         return (root, query, criteriaBuilder) ->
                 deleted == null
                 ? criteriaBuilder.conjunction()
-                : criteriaBuilder.equal(root.get("isDeleted"), deleted);
+                : criteriaBuilder.equal(root.get("deleted"), deleted);
     }
 }
