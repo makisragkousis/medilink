@@ -35,5 +35,5 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
             """)
     Optional<Double> findAverageRatingByTherapistUuid(@Param("therapistUuid") UUID therapistUuid);
 
-    long countByTherapistUuidAndDeletedFalse(UUID therapistUuid);
+    Long countByTherapistUuidAndDeletedFalse(UUID therapistUuid);
 }
