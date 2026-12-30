@@ -81,7 +81,7 @@ public class Therapist extends AbstractEntity {
 
     @Setter(AccessLevel.NONE)
     @Column(name = "review_count", nullable = false)
-    private Integer reviewCount = 0;
+    private long reviewCount = 0L;
 
     @Setter(AccessLevel.NONE)
     @Column(name = "average_rating", nullable = false)
