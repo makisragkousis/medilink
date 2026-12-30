@@ -54,7 +54,7 @@ public class TherapistSpecification {
                 : criteriaBuilder.greaterThanOrEqualTo(root.get("averageRating"), minRating));
     }
 
-    public static Specification<Therapist> hasMinReviews(Integer minReviews) {
+    public static Specification<Therapist> hasMinReviews(Long minReviews) {
         return ((root, query, criteriaBuilder)
                 -> minReviews == null || minReviews <= 0
                 ? criteriaBuilder.conjunction()
