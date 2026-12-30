@@ -23,5 +23,5 @@ public record TherapistReadOnlyDTO(
 
         Double averageRating,
 
-        long reviewCount
+        Long reviewCount
 ) {}

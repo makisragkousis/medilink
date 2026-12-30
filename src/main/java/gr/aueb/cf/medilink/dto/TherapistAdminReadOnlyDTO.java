@@ -26,7 +26,7 @@ public record TherapistAdminReadOnlyDTO(
 
         Double averageRating,
 
-        long reviewCount,
+        Long reviewCount,
 
         UserReadOnlyDTO user,
 
